@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>求职上上签</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --blue: #6d86f7;
+      --blue-dark: #455ecb;
+      --ink: #6f3f22;
+      --muted: #8890ad;
+      --orange: #ff965c;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #dfeaff;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--blue-dark);
+    }
+
+    .phone {
+      position: relative;
+      width: min(100vw, 430px);
+      aspect-ratio: 9 / 16;
+      min-height: min(100vh, 760px);
+      overflow: hidden;
+      border-radius: clamp(0px, 3vw, 28px);
+      background: url("assets/home-bg.png") center / cover no-repeat;
+      box-shadow: 0 24px 70px rgba(77, 104, 170, .24);
+      isolation: isolate;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      right: 22px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+      display: none;
+    }
+
+    .menu {
+      width: 66px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      color: #2d3a74;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+    }
+
+    .nav-title {
+      position: absolute;
+      top: 58px;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(74, 98, 184, .22);
+      display: none;
+    }
+
+    .hero {
+      position: absolute;
+      top: 104px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .title-image {
+      display: block;
+      width: min(96%, 372px);
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 12px 18px rgba(87, 108, 204, .16));
+    }
+
+    .hero-subtitle {
+      margin-top: 2px;
+      color: #5f70d2;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, .72);
+    }
+
+    .scene {
+      position: absolute;
+      left: 50%;
+      bottom: 118px;
+      z-index: 4;
+      width: 320px;
+      height: 455px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .fan {
+      position: absolute;
+      left: 50%;
+      bottom: 178px;
+      z-index: 2;
+      width: 190px;
+      height: 298px;
+      transform: translateX(-50%);
+      transform-origin: 50% 93%;
+    }
+
+    .stick {
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      width: 128px;
+      height: 292px;
+      object-fit: contain;
+      transform-origin: 50% 92%;
+      filter: drop-shadow(0 8px 8px rgba(159, 90, 35, .16));
+    }
+
+    .stick:nth-child(1) { transform: translateX(-50%) translateX(-28px) rotate(-10deg) translateY(20px); }
+    .stick:nth-child(2) { transform: translateX(-50%) translateX(-20px) rotate(-7deg) translateY(10px); }
+    .stick:nth-child(3) { transform: translateX(-50%) translateX(-10px) rotate(-4deg) translateY(2px); }
+    .stick:nth-child(4) { transform: translateX(-50%) translateX(0) rotate(-1deg) translateY(-5px); }
+    .stick:nth-child(5) { transform: translateX(-50%) translateX(9px) rotate(3deg) translateY(0); }
+    .stick:nth-child(6) { transform: translateX(-50%) translateX(18px) rotate(6deg) translateY(8px); }
+    .stick:nth-child(7) { transform: translateX(-50%) translateX(27px) rotate(9deg) translateY(18px); }
+    .stick:nth-child(8) { transform: translateX(-50%) translateX(4px) rotate(2deg) translateY(13px); }
+
+    .barrel-stack {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 226px;
+      height: 455px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 18px 20px rgba(143, 76, 30, .18));
+    }
+
+    .barrel-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 0;
+      width: 170px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(122, 82, 52, .25) 0%, rgba(122, 82, 52, .12) 46%, rgba(122, 82, 52, 0) 72%);
+      transform: translateX(-50%) scaleX(1);
+      transform-origin: center;
+    }
+
+    .barrel,
+    .barrel-under {
+      position: absolute;
+      object-fit: contain;
+    }
+
+    .barrel,
+    .barrel-under {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 302px;
+    }
+
+    .barrel-under {
+      z-index: 1;
+    }
+
+    .barrel {
+      z-index: 3;
+    }
+
+    .scene.shaking .barrel-stack { animation: barrelShake .14s linear infinite; }
+    .scene.shaking .barrel-shadow { animation: shadowShake .14s linear infinite; }
+
+    .flying-stick {
+      position: absolute;
+      left: 50%;
+      bottom: 292px;
+      z-index: 7;
+      width: 132px;
+      height: 302px;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateX(-50%) translateY(86px) rotate(8deg) scale(.78);
+      pointer-events: none;
+      filter: drop-shadow(0 16px 18px rgba(116, 66, 30, .2));
+    }
+
+    .flying-stick.show {
+      animation: popStick .72s cubic-bezier(.18, .82, .18, 1.02) forwards;
+    }
+
+    .actions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 68px;
+      z-index: 8;
+      display: grid;
+      justify-items: center;
+      gap: 9px;
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .draw {
+      width: 178px;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #9db0ff 0%, #6d86f7 100%);
+      color: white;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 12px 18px rgba(89, 111, 220, .28), inset 0 1px 0 rgba(255, 255, 255, .48);
+    }
+
+    .draw:disabled {
+      opacity: .58;
+      cursor: default;
+    }
+
+    .draw.used-up {
+      font-size: 16px;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 7;
+      height: 54px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding: 4px 9px 2px;
+      background: rgba(255, 255, 255, .9);
+      border-top: 1px solid rgba(119, 132, 178, .14);
+      backdrop-filter: blur(10px);
+    }
+
+    .tab {
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #a6aec3;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .tab svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .tab.active { color: var(--blue); }
+
+    .home-only {
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .phone.show-fortunes .home-only {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .fortune-page {
+      position: absolute;
+      inset: 88px 18px 64px;
+      z-index: 6;
+      display: none;
+      overflow-y: auto;
+      padding: 10px 2px 24px;
+      scrollbar-width: none;
+    }
+
+    .fortune-page::-webkit-scrollbar {
+      display: none;
+    }
+
+    .phone.show-fortunes .fortune-page {
+      display: block;
+    }
+
+    .fortune-head {
+      margin: 0 2px 20px;
+      color: #4359c4;
+    }
+
+    .fortune-head h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .fortune-head p {
+      margin: 0;
+      color: #7180c8;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .fortune-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fortune-card {
+      padding: 18px 18px 17px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(255, 255, 255, .68);
+      box-shadow: 0 14px 28px rgba(92, 111, 184, .13);
+      backdrop-filter: blur(10px);
+    }
+
+    .fortune-card.clickable {
+      cursor: pointer;
+    }
+
+    .fortune-card.clickable:active {
+      transform: scale(.985);
+    }
+
+    .fortune-card.focus {
+      padding: 24px 22px 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 250, 242, .94), rgba(255, 255, 255, .9));
+    }
+
+    .fortune-card h3 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .fortune-card.focus h3 {
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .fortune-card p {
+      margin: 0 0 12px;
+      color: #7d6a5a;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .fortune-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fortune-card strong {
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .fortune-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .fortune-meta span {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 240, 223, .9);
+      color: #c96f36;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .fortune-poem {
+      margin: 0 0 16px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255, 247, 234, .78);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.75;
+      font-weight: 800;
+    }
+
+    .fortune-section {
+      margin-top: 16px;
+    }
+
+    .fortune-section h4 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .fortune-section ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+
+    .fortune-section li {
+      color: #7d6a5a;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .fortune-label {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff0df;
+      color: #d9783b;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 133px;
+      z-index: 20;
+      max-width: 78%;
+      width: max-content;
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: white;
+      background: rgba(42, 50, 84, .8);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(57, 75, 136, .28);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+    }
+
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .result-card {
+      position: relative;
+      width: min(100%, 326px);
+      padding: 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fff8ed 0%, #fffdf8 100%);
+      text-align: left;
+      box-shadow: 0 24px 48px rgba(59, 66, 114, .24);
+      transform: translateY(16px) scale(.96);
+      transition: transform .22s ease;
+      overflow: hidden;
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 88px;
+      background: linear-gradient(180deg, rgba(255, 218, 172, .48), rgba(255, 248, 237, 0));
+      pointer-events: none;
+    }
+
+    .result-main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal.show .result-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .result-stick {
+      position: relative;
+      width: 92px;
+      height: 184px;
+      margin: 0;
+    }
+
+    .result-stick img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px rgba(128, 75, 34, .18));
+    }
+
+    .badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      height: 25px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #fff0df;
+      color: #d9783b;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .result-card h2 {
+      position: relative;
+      margin: 14px 0 10px;
+      color: var(--ink);
+      font-size: 25px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .result-card p {
+      position: relative;
+      margin: 0;
+      max-width: 170px;
+      color: #8a6f58;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .modal-actions {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(176, 129, 76, .16);
+    }
+
+    .secondary,
+    .primary {
+      height: 42px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .secondary {
+      background: #edf1ff;
+      color: var(--blue-dark);
+    }
+
+    .primary {
+      background: linear-gradient(180deg, #ffbd83 0%, #ff8d57 100%);
+      color: white;
+      box-shadow: 0 10px 16px rgba(235, 121, 64, .22);
+    }
+
+    @keyframes barrelShake {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(calc(-50% - 5px)) rotate(-3deg); }
+      75% { transform: translateX(calc(-50% + 5px)) rotate(3deg); }
+    }
+
+    @keyframes shadowShake {
+      0%, 100% {
+        opacity: .9;
+        transform: translateX(-50%) scaleX(1);
+      }
+      25% {
+        opacity: .72;
+        transform: translateX(calc(-50% + 4px)) scaleX(.92);
+      }
+      75% {
+        opacity: .82;
+        transform: translateX(calc(-50% - 4px)) scaleX(1.08);
+      }
+    }
+
+    @keyframes fanShake {
+      0%, 100% { transform: translateX(-50%) rotate(0deg) translateY(0); }
+      35% { transform: translateX(calc(-50% - 3px)) rotate(-4deg) translateY(-6px); }
+      70% { transform: translateX(calc(-50% + 3px)) rotate(4deg) translateY(4px); }
+    }
+
+    @keyframes popStick {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(86px) rotate(8deg) scale(.78);
+      }
+      20% { opacity: 1; }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-112px) rotate(8deg) scale(1);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .scene {
+        transform: translateX(-50%) scale(.94);
+        bottom: 116px;
+      }
+
+      .draw { width: 164px; }
+
+      .result-card {
+        width: min(100%, 304px);
+        padding: 20px;
+      }
+
+      .result-main {
+        grid-template-columns: 88px 1fr;
+        gap: 13px;
+      }
+
+      .result-stick {
+        width: 84px;
+        height: 168px;
+      }
+
+      .result-card h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" aria-label="求职上上签抽签小程序">
+    <div class="topbar">
+      <span>9:41</span>
+      <span class="menu">•• ○</span>
+    </div>
+    <div class="nav-title">求职上上签</div>
+
+    <section class="hero home-only">
+      <img class="title-image" src="assets/title-new.png" alt="求职上上签">
+      <div class="hero-subtitle">-签指引方向，求职上上签-</div>
+    </section>
+
+    <section class="scene home-only" id="scene" aria-hidden="true">
+      <div class="barrel-stack">
+        <div class="barrel-shadow"></div>
+        <img class="barrel-under" src="assets/barrel-under.png" alt="">
+        <div class="fan">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+          <img class="stick" src="assets/stick.png" alt="">
+        </div>
+        <img class="barrel" src="assets/barrel.png" alt="">
+      </div>
+    </section>
+
+    <img class="flying-stick home-only" id="flyingStick" src="assets/stick.png" alt="">
+
+    <div class="actions home-only">
+      <button class="draw" id="drawBtn" type="button">摇签</button>
+      <div class="count" id="countText">今日剩余 3 次</div>
+    </div>
+
+    <section class="fortune-page" id="fortunePage" aria-label="所有签文详解">
+      <header class="fortune-head">
+        <h2 id="fortunePageTitle">所有签文详解</h2>
+        <p id="fortunePageDesc">查看每一支求职签的提示和行动方向</p>
+      </header>
+      <div class="fortune-list" id="fortuneList"></div>
+    </section>
+
+    <nav class="tabs" aria-label="底部导航">
+      <button class="tab active" id="homeTab" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M9 21v-7h6v7"/></svg>
+        <span>首页</span>
+      </button>
+      <button class="tab" id="fortuneTab" type="button">
+        <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        <span>签文</span>
+      </button>
+      <button class="tab" id="recordTab" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M12 12 4 7M12 12l8-5M12 12v9"/></svg>
+        <span>记录</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast">今日已抽完，明天再来</div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <article class="result-card">
+        <div class="result-main">
+          <div class="result-stick">
+            <img src="assets/stick.png" alt="">
+          </div>
+          <div class="result-copy">
+            <span class="badge" id="resultBadge">大吉</span>
+            <h2 id="resultTitle">面试顺利签</h2>
+            <p id="resultText">表达清晰，状态稳定。今天适合主动沟通，把准备过的亮点讲出来。</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary" id="againBtn" type="button">再摇一次</button>
+          <button class="primary" id="closeBtn" type="button">签文详解</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const MAX_DRAWS = 3;
+    const STORAGE_KEY = "job-fortune-draws-v15";
+    const today = new Date().toLocaleDateString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    });
+
+    const fortunes = [
+      { name: "锦鳞得水签", grade: "大吉", energy: 93, poem: "潭底潜鳞逢浪起，乘风入海向云疆", summary: "此签主机遇浮现。近期搁置的岗位会重新释放名额，沉寂许久的 HR 很大概率主动回复。不必过度焦虑竞争人数，你的差异化经历恰好是面试官正在寻找的特质。", good: ["跟进上周投递简历进度", "主动私信 HR 补充作品集", "接受临时发起的线上面试"], caution: ["不要临时爽约面试", "面试时刻意夸大项目成果"], company: "业务稳定扩张、重视候选人潜力的中大型企业", roles: "产品实习、数据分析实习、市场品牌实习", action: "整理过往项目亮点，准备 3 条简短自我介绍版本，随时应对突发面试邀约" },
+      { name: "云程启路签", grade: "上吉", energy: 84, poem: "迷雾渐开山径现，轻装稳步赴前程", summary: "此签主方向明晰。长久纠结的赛道选择会有答案，适合调整求职重心，放弃完全不匹配的岗位，集中精力深耕一条路线。转变方向不等于退步，而是避开无效内卷。", good: ["梳理求职目标，精简投递清单", "咨询行业前辈赛道前景", "修改简历求职意向板块"], caution: ["不要漫无目的海量海投", "不要同时投递同公司多个岗位"], company: "垂直赛道专精企业、初创潜力团队", roles: "内容运营、用户运营、媒介公关实习", action: "筛选 10 个高度契合岗位，剔除所有门槛差距过大的无效投递" },
+      { name: "砺刃待时签", grade: "上吉", energy: 78, poem: "磨刀不必催行路，火候充足自发光", summary: "此签主蓄力沉淀。眼下优质岗位暂时稀缺，短期投递反馈偏少，并非能力不足，时机尚未抵达。适合利用空档补齐短板，不要因为短期沉寂自我怀疑。", good: ["学习岗位必备技能、完善作品集", "复刻优秀简历优化表达逻辑", "录制面试模拟复盘视频"], caution: ["不要盲目降低底线仓促入职", "不要频繁刷新招聘软件内耗"], company: "体系完善、新人培训机制成熟大厂", roles: "前端开发实习、UI 设计实习、测试实习", action: "完成 1 个小型 Demo / 案例，补充进简历项目板块" },
+      { name: "良木逢伯乐签", grade: "大吉", energy: 95, poem: "世间常有识材者，不必孤芳暗自藏", summary: "此签主贵人运旺。极易遇见赏识你的面试官、愿意帮忙内推的前辈。面试时真诚表达想法更容易获得好感，主管看重可塑性大于现有经验。", good: ["大胆寻求熟人内部推荐", "面试适度表达长期发展意愿", "主动展示思考与创意"], caution: ["面试过度自卑、不敢提问", "回避谈及自身职业规划"], company: "管理层年轻化、鼓励新人发言团队", roles: "战略分析、商业分析、电商运营实习", action: "整理一份简洁个人简介，发送给可以帮忙内推的人脉" },
+      { name: "歧路慎择签", grade: "中平", energy: 62, poem: "两路分叉难决断，静心分辨伪与真", summary: "此签主甄别取舍。近期会收到多个面试邀约，但部分岗位存在薪资虚标、加班严重、职责模糊等隐患，收到 offer 切勿立刻应允，多方调研再决定。", good: ["查询企业口碑、在职员工评价", "面试主动询问岗位职责与考核标准", "逐条核对劳动合同细则"], caution: ["不要仓促接下非正式 offer", "忽视岗位隐形压榨条款"], company: "老牌规范化企业，避开人员流动极高小微企业", roles: "职能类、行政人事、合规相关实习", action: "建立面试信息表格，记录每家公司薪资、加班、转正要求" },
+      { name: "长风阻滞签", grade: "小凶", energy: 47, poem: "浓雾遮途风未顺，宜收羽翼少奔波", summary: "此签主时机欠佳。当下招聘淡季，大量岗位挂岗不招人，频繁投递只会持续打击心态。建议减少投递频率，以学习过渡为主，暂缓重大择业决定。", good: ["兼职短期过渡维持状态", "备考证书、完善硬技能", "调整作息缓解求职焦虑"], caution: ["盲目裸辞、冲动入职", "花费重金购买求职培训、内推付费服务"], company: "避开急速扩张、频繁裁员企业", roles: "短期灵活兼职、远程轻量化实习", action: "暂停 3 天海投，专注打磨一份高质量简历，等待下一波招聘窗口期" },
+      { name: "登楼望远签", grade: "中平", energy: 68, poem: "身在低层难见月，登高方览万家灯", summary: "此签主格局提升。当前投递层级偏低，一直局限小平台，可尝试拔高求职预期，大胆冲击高于现有经验的岗位。很多岗位招聘要求只是理想标准，并非硬性门槛。", good: ["尝试投递高于自身预期的岗位", "在简历放大个人价值成果", "学习高阶岗位业务逻辑"], caution: ["自我设限，不敢挑战大厂机会", "简历只罗列基础执行工作"], company: "头部大厂、行业标杆企业", roles: "各类核心业务岗助理实习", action: "挑选 2 家向往企业岗位，针对性改写简历项目描述" },
+      { name: "星帆渡海签", grade: "大吉", energy: 90, poem: "孤帆启碇星光伴，潮起恰逢好顺风", summary: "此签主机缘远至。容易收到异地、远程或者跨赛道的优质机会，不必畏惧地域与行业跨度。你的学习适应力是最大加分项，敢于跳出舒适圈更容易拿到惊喜 offer。", good: ["投递异地 / 远程实习岗位", "主动咨询跨行业前辈经验", "完善简历可远程办公相关优势"], caution: ["先入为主排斥外地机会", "局限固守单一城市求职"], company: "支持远程办公、业务全国布局的平台", roles: "跨境运营、线上内容策划、远程数据分析实习", action: "筛选 5 个远程 / 异地优质岗位，针对性优化简历地域意向描述" },
+      { name: "璞玉生辉签", grade: "上吉", energy: 82, poem: "久藏璞石蒙微尘，一朝雕琢现天真", summary: "此签主展露锋芒。过往不起眼的项目经历会成为面试突破口，面试官十分看重你的独立思考能力。不用刻意模仿标准答案，真诚输出自己的观点更容易脱颖而出。", good: ["深度复盘过往项目细节", "准备项目经历完整叙事话术", "大胆在面试提出独到想法"], caution: ["面试一味迎合、没有自我观点", "轻视小型项目，简历一笔带过"], company: "重视创新、包容新人想法的成长型团队", roles: "用户研究、品牌策划、产品助理实习", action: "梳理 1 段最能体现个人思考的项目故事，熟练口述" },
+      { name: "静水流深签", grade: "中平", energy: 65, poem: "水面无澜潜浪涌，莫因沉寂失恒心", summary: "此签主厚积缓进。近期投递反馈速度变慢，消息沉寂属于正常周期，并非自身竞争力不足。切忌心态崩盘疯狂海投，稳住节奏精细化投递，静待回复周期。", good: ["定时少量精准投递，维持求职节奏", "整理面试错题本持续复盘", "运动舒缓求职焦虑情绪"], caution: ["短时间大批量无差别海投", "频繁反复刷新招聘软件消耗精力"], company: "流程规范、招聘周期较长的大中型企业", roles: "财务实习、项目管理、职能支持类实习", action: "每日只投递 2 个高度匹配岗位，重点打磨简历匹配度" },
+      { name: "枯木逢春签", grade: "上吉", energy: 86, poem: "昨日冰封寒色尽，新芽破土遇良辰", summary: "此签主否极泰来。之前面试失利、简历石沉大海的低谷期即将结束。曾经拒绝你的企业、搁置的岗位，近期存在二次重启招聘的可能，可以适度重新跟进。", good: ["回访此前投递无反馈企业 HR", "复盘失败面试，补齐短板", "重新投递之前遗憾落选岗位"], caution: ["沉浸过去面试失败自我否定", "抵触再次尝试曾经失利赛道"], company: "人员流动性适中、持续补岗的稳定团队", roles: "新媒体运营、社群运营、电商助理实习", action: "整理 3 家此前投递无果公司，重新更新简历二次投递" },
+      { name: "良禽择木签", grade: "大吉", energy: 92, poem: "林间百树参差立，慎选高枝再栖身", summary: "此签主审慎抉择。短期内会迎来多个面试邀约乃至 offer 对比，不要单纯以薪资下定论，重点考察团队氛围、转正路径、成长空间。宁缺毋滥，不要仓促妥协。", good: ["罗列各个 offer 优劣势对比清单", "向在职员工打听团队真实氛围", "面试重点询问新人培养体系"], caution: ["单纯追逐短期薪资盲目入职", "忽略岗位加班、无转正承诺等隐患"], company: "重视人才长期培养、晋升通道清晰企业", roles: "商业分析、战略岗、产品运营实习", action: "制作 offer 对比表格，清晰记录转正、加班、工作内容关键信息" },
+      { name: "云开月明签", grade: "中平", energy: 66, poem: "乌云漫卷遮清月，静待风消景象明", summary: "此签主短期阻滞。当下行业进入招聘淡季，岗位放出数量缩减，适合以学习提升为主，求职动作不必激进。适合修炼内功，等待秋招 / 春招窗口到来。", good: ["学习行业前沿工具与方法论", "搭建个人作品集完善案例", "参加行业线上讲座拓展视野"], caution: ["为了尽快入职接受严重低于预期岗位", "频繁切换求职方向摇摆不定"], company: "淡季依旧保留实习生名额的大厂职能线", roles: "设计实习、内容编辑、数据整理实习", action: "规划 7 天技能学习清单，暂停无效大批量投递" },
+      { name: "疾风策马签", grade: "上吉", energy: 88, poem: "平川道阔风助力，策马扬鞭莫滞留", summary: "此签主把握时效。近期岗位窗口期短暂，心仪岗位招聘周期很短，看到合适机会务必第一时间投递、第一时间回复 HR 消息，拖延极易错失名额。", good: ["看到合适岗位立刻投递，不要拖延", "HR 消息尽量当日及时回复", "随时保持简历为最新版本"], caution: ["观望犹豫迟迟不投递", "面试邀约多次更改时间"], company: "急招补岗、项目急需人手的业务团队", roles: "活动运营、短视频编导、增长实习", action: "简历保持随时可投递状态，设置招聘软件消息提醒" },
+      { name: "歧路寻津签", grade: "小凶", energy: 45, poem: "岔道纵横无指引，切勿随意踏荒途", summary: "此签主谨防陷阱。市面上存在大量挂羊头卖狗肉的岗位，名义运营 / 产品，实质纯销售、无偿打杂。求职时务必逐条核实工作内容，规避无保障实习。", good: ["面试详细确认日常工作内容", "核查企业工商信息、网友评价", "拒绝无实习补贴、无协议岗位"], caution: ["轻信招聘文案华丽宣传", "参与需要提前缴费、培训付费的岗位"], company: "避开初创小微企业、人员流动异常高公司", roles: "优先选择实习协议规范的正规企业职能岗", action: "整理岗位避坑清单，面试主动确认薪资、工作内容、离职要求" },
+      { name: "厚土培根签", grade: "中平", energy: 70, poem: "树冠欲高先固根，浅浮难抵岁月风", summary: "此签主夯实基础。现阶段不要一味追求大厂光环，如果自身项目经验单薄，可先选择能积累完整项目经历的中小平台沉淀，根基扎实后再冲击头部企业。", good: ["接受能够独立负责模块的中小型团队机会", "在实习中主动承接完整项目链路", "持续沉淀可复盘实战案例"], caution: ["执着内卷大厂打杂实习，无法积累成果", "轻视中小企业完整实操机会"], company: "愿意给实习生独立负责项目的创业公司", roles: "全链路运营、市场执行、电商实操实习", action: "梳理自己欠缺的实战经验，优先选择能够补足短板的岗位" }
+    ];
+
+    const scene = document.getElementById("scene");
+    const flyingStick = document.getElementById("flyingStick");
+    const drawBtn = document.getElementById("drawBtn");
+    const countText = document.getElementById("countText");
+    const toast = document.getElementById("toast");
+    const modal = document.getElementById("modal");
+    const resultBadge = document.getElementById("resultBadge");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+    const againBtn = document.getElementById("againBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const homeTab = document.getElementById("homeTab");
+    const fortuneTab = document.getElementById("fortuneTab");
+    const recordTab = document.getElementById("recordTab");
+    const fortuneList = document.getElementById("fortuneList");
+    const fortunePageTitle = document.getElementById("fortunePageTitle");
+    const fortunePageDesc = document.getElementById("fortunePageDesc");
+
+    let state = loadState();
+    let drawing = false;
+    let currentFortuneIndex = 0;
+
+    function loadState() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (saved.date !== today) {
+        return { date: today, used: 0, records: [] };
+      }
+      return {
+        date: today,
+        used: Math.min(Number(saved.used) || 0, MAX_DRAWS),
+        records: Array.isArray(saved.records) ? saved.records : []
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function remaining() {
+      return Math.max(0, MAX_DRAWS - state.used);
+    }
+
+    function updateCount() {
+      const left = remaining();
+      countText.textContent = `今日剩余 ${left} 次`;
+      drawBtn.disabled = left === 0 || drawing;
+      drawBtn.textContent = left === 0 ? "今日次数已用完" : "摇签";
+      drawBtn.classList.toggle("used-up", left === 0);
+      againBtn.disabled = left === 0;
+      againBtn.textContent = left === 0 ? "次数已用完" : "再摇一次";
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function setResult() {
+      currentFortuneIndex = Math.floor(Math.random() * fortunes.length);
+      const pick = fortunes[currentFortuneIndex];
+      resultBadge.textContent = pick.grade;
+      resultTitle.textContent = pick.name;
+      resultText.textContent = pick.summary;
+    }
+
+    function setActiveTab(activeTab) {
+      [homeTab, fortuneTab, recordTab].forEach((tab) => tab.classList.remove("active"));
+      activeTab.classList.add("active");
+    }
+
+    function renderFortunes(focusIndex) {
+      const hasFocus = Number.isInteger(focusIndex);
+      const source = hasFocus ? [fortunes[focusIndex]] : fortunes;
+      fortunePageTitle.textContent = hasFocus ? source[0].name : "所有签文详解";
+      fortunePageDesc.textContent = hasFocus ? "这支签的求职提示和行动方向" : "查看每一支求职签的提示和行动方向";
+      fortuneList.innerHTML = source.map((fortune) => {
+        const index = fortunes.indexOf(fortune);
+        return `
+        <article class="fortune-card${hasFocus ? " focus" : " clickable"}" ${hasFocus ? "" : `data-fortune-index="${index}"`}>
+          ${hasFocus ? `<span class="fortune-label">${fortune.grade}</span>` : ""}
+          <h3>${fortune.name}</h3>
+          <div class="fortune-meta">
+            <span>${fortune.grade}</span>
+            <span>Offer 能量：${fortune.energy}</span>
+          </div>
+          <div class="fortune-poem">${fortune.poem}</div>
+          <p>${hasFocus ? "<strong>解文：</strong>" : ""}${fortune.summary}</p>
+          ${hasFocus ? `
+            <div class="fortune-section">
+              <h4>今日宜</h4>
+              <ul>${fortune.good.map((item) => `<li>・${item}</li>`).join("")}</ul>
+            </div>
+            <div class="fortune-section">
+              <h4>今日慎</h4>
+              <ul>${fortune.caution.map((item) => `<li>・${item}</li>`).join("")}</ul>
+            </div>
+            <div class="fortune-section">
+              <h4>推荐企业气质</h4>
+              <p>${fortune.company}</p>
+            </div>
+            <div class="fortune-section">
+              <h4>今日行动</h4>
+              <p>${fortune.action}</p>
+            </div>
+          ` : `<p><strong>今日行动：</strong>${fortune.action}</p>`}
+        </article>
+      `;
+      }).join("");
+      fortuneList.scrollTop = 0;
+    }
+
+    function renderRecords() {
+      const records = [...(state.records || [])].sort((a, b) => (a.createdAt || "").localeCompare(b.createdAt || ""));
+      fortunePageTitle.textContent = "所有摇签记录";
+      fortunePageDesc.textContent = records.length ? "当前账号今天抽到的签，已按时间顺序排列" : "当前账号今天还没有抽签记录";
+      fortuneList.innerHTML = records.length ? records.map((record) => {
+        const fortune = fortunes[record.index];
+        if (!fortune) return "";
+        return `
+          <article class="fortune-card">
+            <div class="fortune-meta">
+              <span>第 ${record.order || ""} 签</span>
+              <span>${fortune.grade}</span>
+              <span>Offer 能量：${fortune.energy}</span>
+            </div>
+            <h3>${fortune.name}</h3>
+            <div class="fortune-poem">${fortune.poem}</div>
+            <p>${fortune.summary}</p>
+            <p><strong>抽签时间：</strong>${record.time || "今日"}</p>
+          </article>
+        `;
+      }).join("") : `
+        <article class="fortune-card focus">
+          <span class="fortune-label">暂无记录</span>
+          <h3>今日还没有抽签</h3>
+          <p>回到首页点击“摇签”，抽到的签会自动保存到这里。</p>
+        </article>
+      `;
+      fortuneList.scrollTop = 0;
+    }
+
+    function showHome() {
+      document.querySelector(".phone").classList.remove("show-fortunes");
+      setActiveTab(homeTab);
+    }
+
+    function showFortunes(focusIndex) {
+      closeResult();
+      renderFortunes(Number.isInteger(focusIndex) ? focusIndex : undefined);
+      document.querySelector(".phone").classList.add("show-fortunes");
+      setActiveTab(fortuneTab);
+    }
+
+    function showRecords() {
+      closeResult();
+      renderRecords();
+      document.querySelector(".phone").classList.add("show-fortunes");
+      setActiveTab(recordTab);
+    }
+
+    function draw() {
+      if (drawing) return;
+      if (remaining() <= 0) {
+        showToast("今日已抽完，明天再来");
+        return;
+      }
+
+      drawing = true;
+      updateCount();
+      modal.classList.remove("show");
+      flyingStick.classList.remove("show");
+      void flyingStick.offsetWidth;
+      scene.classList.add("shaking");
+
+      window.setTimeout(() => {
+        scene.classList.remove("shaking");
+        flyingStick.classList.add("show");
+        setResult();
+      }, 980);
+
+      window.setTimeout(() => {
+        state.used += 1;
+        state.records = state.records || [];
+        const now = new Date();
+        state.records.push({
+          index: currentFortuneIndex,
+          order: state.records.length + 1,
+          createdAt: now.toISOString(),
+          time: now.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })
+        });
+        saveState();
+        drawing = false;
+        updateCount();
+        modal.classList.add("show");
+      }, 1580);
+    }
+
+    function closeResult() {
+      modal.classList.remove("show");
+      flyingStick.classList.remove("show");
+    }
+
+    drawBtn.addEventListener("click", draw);
+    againBtn.addEventListener("click", () => {
+      modal.classList.remove("show");
+      window.setTimeout(draw, 180);
+    });
+    closeBtn.addEventListener("click", () => showFortunes(currentFortuneIndex));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeResult();
+    });
+    homeTab.addEventListener("click", showHome);
+    fortuneTab.addEventListener("click", () => showFortunes());
+    recordTab.addEventListener("click", showRecords);
+    fortuneList.addEventListener("click", (event) => {
+      const card = event.target.closest(".fortune-card.clickable");
+      if (!card) return;
+      const index = Number(card.dataset.fortuneIndex);
+      if (Number.isInteger(index)) showFortunes(index);
+    });
+
+    renderFortunes();
+    updateCount();
+  </script>
+</body>
+</html>
